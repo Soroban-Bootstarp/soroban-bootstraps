@@ -1,152 +1,131 @@
-# soroban-bootstraps
+# Soroban Bootstrap
 
-⚡ Soroban Bootstrap
+A minimal, production-quality starter kit for building smart contracts on [Stellar Soroban](https://soroban.stellar.org) using Rust.
 
-The fastest way to start building secure, production-ready smart contracts on Stellar.
+[![CI](https://github.com/your-org/soroban-bootstrap/actions/workflows/ci.yml/badge.svg)](https://github.com/your-org/soroban-bootstrap/actions/workflows/ci.yml)
 
-🌐 Overview
+---
 
-Soroban Bootstrap is a developer-first starter kit for building smart contracts on the Stellar Soroban platform using Rust.
+## What's included
 
-It provides a ready-to-use project structure, example contracts, testing setup, and deployment scripts—so developers can skip setup friction and focus on building.
+- 3 example contracts: **Token**, **NFT**, **Voting**
+- Unit tests for every contract
+- Shell scripts for build, deploy, and invoke
+- GitHub Actions CI (build, test, fmt, clippy)
+- Clean project structure ready to extend
 
-Whether you're new to Soroban or an experienced Rust developer, Soroban Bootstrap helps you go from idea → deployed contract in minutes.
+---
 
-🎯 Why Soroban Bootstrap?
-🚀 Zero setup friction — Start coding immediately
-🧱 Battle-tested structure — Clean, scalable architecture
-🔐 Security-first approach — Includes best practices
-🧪 Testing included — Write and run contract tests easily
-⚙️ CLI scripts — Simplified deployment & interaction
-🌍 Open-source ready — Built for collaboration
-🧱 Project Structure
+## Project Structure
+
+```
 soroban-bootstrap/
-│
 ├── contracts/
-│   ├── token/          # Example fungible token contract
-│   ├── nft/            # Example NFT contract
-│   └── voting/         # Example voting/governance contract
-│
+│   ├── token/       # Fungible token (mint, transfer, balance)
+│   ├── nft/         # NFT (mint, transfer, owner_of)
+│   └── voting/      # Voting (create_proposal, vote, get_votes)
 ├── scripts/
-│   ├── build.sh        # Compile contracts to WASM
-│   ├── deploy.sh       # Deploy contracts to Stellar network
-│   └── invoke.sh       # Interact with deployed contracts
-│
-├── tests/              # Contract test suite
-├── docs/               # Documentation & guides
-├── .github/workflows/  # CI/CD pipelines
-├── Cargo.toml          # Rust workspace config
-└── README.md
-⚙️ Tech Stack
-Tool	Purpose
-Rust	Smart contract language
-Soroban SDK	Stellar smart contract framework
-Cargo	Build system & dependency manager
-Stellar CLI	Deployment & interaction
-GitHub Actions	CI/CD automation
-✨ Features
-🧩 Smart Contract Templates
-Fungible Token (ERC20-like)
-NFT Contract
-Voting / Governance Contract
-🧪 Testing Setup
-Pre-configured test environment
-Example unit tests for each contract
-Easy test execution via Cargo
-🚀 Deployment Scripts
-One-command deploy to testnet/mainnet
-Pre-configured CLI scripts
-Environment-based configuration
-🔐 Security Best Practices
-Safe math patterns
-Input validation examples
-Reentrancy-safe structure
-Modular contract design
-🧰 Prerequisites
-Tool	Version
-Rust	≥ 1.75
-Cargo	Latest
-Stellar CLI	≥ 21
-Git	Latest
-🚀 Quick Start
-1. Clone the Repository
+│   ├── build.sh     # Compile contracts to WASM
+│   ├── deploy.sh    # Deploy to Stellar testnet
+│   └── invoke.sh    # Call contract functions
+├── docs/
+│   ├── getting-started.md
+│   └── contract-overview.md
+├── .github/workflows/ci.yml
+├── .env.example
+└── Cargo.toml
+```
+
+---
+
+## Prerequisites
+
+- [Rust](https://rustup.rs) ≥ 1.75
+- [Stellar CLI](https://developers.stellar.org/docs/tools/developer-tools/cli/stellar-cli) ≥ 21
+
+```bash
+rustup target add wasm32-unknown-unknown
+cargo install --locked stellar-cli --features opt
+```
+
+---
+
+## Quick Start
+
+```bash
+# 1. Clone
 git clone https://github.com/your-org/soroban-bootstrap.git
 cd soroban-bootstrap
-2. Install Rust Target
-rustup target add wasm32-unknown-unknown
-3. Build Contracts
+
+# 2. Build contracts
 ./scripts/build.sh
-4. Run Tests
+
+# 3. Run tests
 cargo test
-5. Deploy a Contract
+```
+
+---
+
+## Deploy
+
+```bash
+cp .env.example .env
+# Set STELLAR_SECRET_KEY in .env
+
+source .env
 ./scripts/deploy.sh testnet token
-6. Interact with Contract
-./scripts/invoke.sh token balance <your-public-key>
-🔑 Environment Variables
+# → prints CONTRACT_ID
+```
 
-Create a .env file:
+---
 
-STELLAR_SECRET_KEY=your_secret_key
-STELLAR_NETWORK=testnet
+## Invoke
 
-⚠️ Never commit your secret keys to version control.
+```bash
+source .env
 
-🧪 Testing
+# Check balance
+./scripts/invoke.sh <CONTRACT_ID> balance --addr <ADDRESS>
 
-Run all tests:
+# Mint tokens
+./scripts/invoke.sh <CONTRACT_ID> mint --to <ADDRESS> --amount 1000
 
-cargo test
+# Transfer tokens
+./scripts/invoke.sh <CONTRACT_ID> transfer --from <FROM> --to <TO> --amount 100
+```
 
-Tests include:
+---
 
-Token minting & transfer
-NFT ownership
-Voting logic validation
-🔄 CI/CD
+## Contracts
 
-GitHub Actions automatically runs:
+See [docs/contract-overview.md](docs/contract-overview.md) for the full function reference.
 
-✅ Build checks
-🧪 Tests
-🧹 Formatting (cargo fmt)
-🔍 Linting (cargo clippy)
+| Contract | Functions |
+|----------|-----------|
+| Token | `mint`, `transfer`, `balance` |
+| NFT | `mint`, `transfer`, `owner_of` |
+| Voting | `create_proposal`, `vote`, `get_votes` |
 
-On every push and pull request.
+---
 
-📚 Documentation
+## CI
 
-Detailed guides are available in the /docs folder:
+GitHub Actions runs on every push and pull request:
 
-Getting Started
-Contract Architecture
-Deployment Guide
-Security Best Practices
-🤝 Contributing
+- `cargo fmt --check`
+- `cargo build`
+- `cargo test`
+- `cargo clippy`
 
-We welcome contributions!
+---
 
-Fork the repository
+## Docs
 
-Create a feature branch
+- [Getting Started](docs/getting-started.md)
+- [Contract Overview](docs/contract-overview.md)
 
-git checkout -b feature/your-feature
-Commit your changes
-Ensure tests pass
-Open a Pull Request 🚀
-🧠 Use Cases
-Learning Soroban development
-Rapid prototyping of smart contracts
-Hackathon projects
-Production-ready contract scaffolding
-🌟 Roadmap
- More contract templates (DAO, marketplace)
- Advanced testing utilities
- TypeScript SDK for frontend integration
- Docker-based local dev environment
-📄 License
+---
 
-MIT License
+## License
 
-❤️ Acknowledgements
-
-Built for the Stellar ecosystem to improve developer onboarding and productivity.
+MIT
